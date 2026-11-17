@@ -25,7 +25,7 @@ const timelineNodes = [...timelineDoc.querySelectorAll("g[data-name]")]
 
 const experiences = [
   { imageSrc: "Artwork/OtherProject/CloudTable.png", title: "University", subtitle: "Projects", date: "2021-2024", count: "5" },
-  { imageSrc: "Artwork/OtherProject/CloudTable.png", title: "Collage", subtitle: "Internship", date: "2024-Now", count: "12" },
+  { imageSrc: "Artwork/OtherProject/Selector/Collage.webp", title: "Collage", subtitle: "Internship", date: "2024-Now", count: "12" },
   { imageSrc: "Artwork/OtherProject/CloudTable.png", title: "TBD", subtitle: "TBD", date: "TBD", count: "?" },
 ];
 
