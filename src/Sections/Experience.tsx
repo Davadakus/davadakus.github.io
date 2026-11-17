@@ -26,8 +26,13 @@ const timelineNodes = [...timelineDoc.querySelectorAll("g[data-name]")]
 const experiences = [
   { imageSrc: "Artwork/OtherProject/CloudTable.png", title: "University", subtitle: "Projects", date: "2021-2024", count: "5" },
   { imageSrc: "Artwork/OtherProject/Selector/Collage.webp", title: "Collage", subtitle: "Internship", date: "2024-Now", count: "12" },
-  { imageSrc: "Artwork/OtherProject/CloudTable.png", title: "TBD", subtitle: "TBD", date: "TBD", count: "?" },
+  { imageSrc: "Artwork/OtherProject/Selector/TBC.webp", title: "TBD", subtitle: "TBD", date: "TBD", count: "?" },
 ];
+
+// Each card sits on the node at the same position (left to right), so that's the node's title
+export const nodeTitles: Record<string, string> = Object.fromEntries(
+  experiences.map((exp, i) => [timelineNodes[i].name, exp.title])
+);
 
 interface ExperienceProps {
   selectedNode: string | null;
