@@ -10,6 +10,7 @@ export type Project = ComponentProps<typeof ProjectCard> & { id: number };
 export const projects: Project[] = [
   {
     id: 6,
+    date: 2026,
     title: "Animaga Guidebook",
     imageSrc: "Artwork/OtherProject/animaga.png",
     description: `In charge of redesigning the map & making it interactible for users for easy access and redesigned parts the UI
@@ -20,6 +21,7 @@ export const projects: Project[] = [
   },
   {
     id: 5,
+    date: 2025,
     title: "CloudTable",
     imageSrc: "Artwork/OtherProject/CloudTable.png",
     description: `Made a table app using the T3 Stack including: Login, Create and Manipulate Table, and Different Users
@@ -31,7 +33,8 @@ export const projects: Project[] = [
   },
   {
     id: 4,
-    title: "Recreating Discord (2025)",
+    date: 2025,
+    title: "Recreating Discord",
     imageSrc: "Artwork/OtherProject/DiscordDemo.png",
     description: `Replicating Discord's layout and DM functionality; experimenting full-stack development
                       React + Vite for Frontend; Node.js and Express.js for backend
@@ -43,7 +46,8 @@ export const projects: Project[] = [
   },
   {
     id: 3,
-    title: "Beacon Visualizer (2024)",
+    date: 2024,
+    title: "Beacon Visualizer",
     imageSrc: "Artwork/OtherProject/BeaconVisualizer.png",
     description: `A React Project me and my friend made for a Hackathon in 24 Hours
                       Simulates live tracking of a beacon travelling in a rocket displaying relevant data`,
@@ -53,7 +57,8 @@ export const projects: Project[] = [
   },
   {
     id: 2,
-    title: "Game Based Learning Website (2024)",
+    date: 2024,
+    title: "Game Based Learning Website",
     imageSrc: "Artwork/OtherProject/GBL.png",
     description: `React Project by 7 students for a University Capstone Project
                       Allows you to upload your class materials PDF to an AI Tutor (Gemini) and group them
@@ -65,7 +70,8 @@ export const projects: Project[] = [
   },
   {
     id: 1,
-    title: "Haato's Diary (2022)",
+    date: 2022,
+    title: "Haato's Diary",
     imageSrc: "Artwork/OtherProject/Haato's Diary.png",
     description: `An open-source, fan-made, visual novel I had a small hand in
                       First experience working with others through GitHub Forks and coordinating through a trello board`,

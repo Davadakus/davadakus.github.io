@@ -4,13 +4,15 @@ import useDetails from "../useDetails";
 
 interface DropdownContainerProps {
   className?: string;
-  buttonLabel?: string;
+  topLabel?: string;
+  bottomLabel?: string;
   children: (details: boolean, toggleDetails: () => void) => ReactNode;
 }
 
 export default function DropdownContainer({
   className = "",
-  buttonLabel,
+  topLabel,
+  bottomLabel,
   children,
 }: DropdownContainerProps) {
   const { details, toggleDetails, closeDetails } = useDetails();
@@ -41,11 +43,16 @@ export default function DropdownContainer({
         // While hidden, swallow clicks so the invisible bar doesn't open the dropdown
         onClick={(e) => !details && e.stopPropagation()}
       >
+      {/* Top Arrow */}
         <div inert={!details}>
-          <DropdownButton onClick={toggleDetails} label={buttonLabel} expanded />
+          <DropdownButton onClick={toggleDetails} label={topLabel} expanded />
         </div>
       </div>
+
       {children(details, toggleDetails)}
+
+      {/* Bottom Arrow */}
+      {/* Doesnt have functionality to control which dropdown has the label disable yet */}
       {!details && (
         <div className="absolute bottom-3 right-3 text-right text-white transition-opacity duration-300 delay-300 ease-out starting:opacity-0">
           <DropdownButton onClick={toggleDetails} showLabel={false} expanded={details} />

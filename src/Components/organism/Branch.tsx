@@ -37,7 +37,7 @@ export default function Branch({
   }, []);
 
   return (
-    <DropdownContainer className="flex flex-col" buttonLabel="Branch">
+    <DropdownContainer className="flex flex-col" topLabel="Branch">
       {(details) => (
         <div
           className="overflow-hidden transition-[height] duration-300 ease-out motion-reduce:transition-none"

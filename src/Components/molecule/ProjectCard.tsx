@@ -8,6 +8,7 @@ import { Tech } from "../../data/tech";
 interface ProjectCardProps {
   imageSrc: string;
   title: string;
+  date: number;
   description: string;
   role: Role;
   techList: Tech[];
@@ -18,6 +19,7 @@ interface ProjectCardProps {
 export default function ProjectCard({
   imageSrc,
   title,
+  date,
   description,
   role,
   techList,

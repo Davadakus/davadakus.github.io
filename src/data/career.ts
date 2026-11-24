@@ -9,8 +9,9 @@ export type Project = ComponentProps<typeof ProjectCard> & { id: number };
 export const careerProjects: Project[] = [ 
     {
         id: 1,
+        date: 2026,
         title: "Collage Induction Project",
-        imageSrc: "Artwork/OtherProject/animaga.png",
+        imageSrc: "Artwork/OtherProject/Kinoverse.png",
         description: `A project I was asked to make as a demo before joining collage which is just a simple website that displays popular movies using IMDB API
                     `,
         role: Role.FullStack,

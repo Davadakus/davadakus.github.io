@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { nodeDates } from "./Experience";
 import ProjectCard from "../Components/molecule/ProjectCard";
+import CornerFrame from "../Components/atom/CornerFrame";
 import { nodeProjects, projects } from "../data/projects";
 import { careerProjects, nodeProjects as careerNodeProjects } from "../data/career";
 import ProjectSelector, { ProjectMode } from "../Components/molecule/ProjectSelector";
@@ -23,12 +24,12 @@ export default function OtherProjects({ selectedNode, onClearNode }: OtherProjec
     const { items, nodes } = ExperienceTable[mode];
     const display = selectedNode
       ? items.filter((project) => nodes[selectedNode]?.includes(project.id))
-      : []; // have it display none when nothing is selected, dummy text instead
+      : []; // nothing selected shows the "pick a node" prompt instead
 
     return(
         <div className ='header-section bg-zinc-300 animated-grid'>
             <AnimatePresence mode="wait">
-              {selectedNode &&
+              {selectedNode ?
                 <motion.div
                   key={selectedNode}
                   initial={{ opacity: 0, y: 40 }}
@@ -54,6 +55,21 @@ export default function OtherProjects({ selectedNode, onClearNode }: OtherProjec
                         <ProjectCard key={project.id} {...project} reverse={i % 2 === 1} />
                       ))}
                     </div>
+                  </div>
+                </motion.div>
+              :
+                // Shown until a timeline node is picked; same fade so it swaps smoothly with the projects
+                <motion.div
+                  key="no-node"
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 40}}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                  className="py-10 px-5"
+                >
+                  <div className="relative w-fit mx-auto bg-white px-4 py-2 text-center text-xl text-neutral-600">
+                    <CornerFrame />
+                    Pick a node above on the timeline to view its projects
                   </div>
                 </motion.div>
               }
