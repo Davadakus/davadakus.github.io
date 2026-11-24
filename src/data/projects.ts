@@ -3,11 +3,13 @@ import ProjectCard from "../Components/molecule/ProjectCard";
 import { Role } from "./roles";
 import { Tech } from "./tech";
 
-export type Project = ComponentProps<typeof ProjectCard>;
+// id is what nodeProjects refers to, so titles can change freely
+export type Project = ComponentProps<typeof ProjectCard> & { id: number };
 
 // Shared by Other Projects (which lists them all) and the Experience timeline (which picks some per node)
 export const projects: Project[] = [
   {
+    id: 6,
     title: "Animaga Guidebook",
     imageSrc: "Artwork/OtherProject/animaga.png",
     description: `In charge of redesigning the map & making it interactible for users for easy access and redesigned parts the UI
@@ -17,6 +19,7 @@ export const projects: Project[] = [
     linkList: ["https://guide.animaga.com.au/"],
   },
   {
+    id: 5,
     title: "CloudTable",
     imageSrc: "Artwork/OtherProject/CloudTable.png",
     description: `Made a table app using the T3 Stack including: Login, Create and Manipulate Table, and Different Users
@@ -27,6 +30,7 @@ export const projects: Project[] = [
     linkList: ["https://youtu.be/Iu_dQNK4H24", "https://cloud-table-prototype.vercel.app/"],
   },
   {
+    id: 4,
     title: "Recreating Discord (2025)",
     imageSrc: "Artwork/OtherProject/DiscordDemo.png",
     description: `Replicating Discord's layout and DM functionality; experimenting full-stack development
@@ -38,6 +42,7 @@ export const projects: Project[] = [
     linkList: ["https://github.com/Davadakus/discord-demo", "https://discord-demo-black.vercel.app/"],
   },
   {
+    id: 3,
     title: "Beacon Visualizer (2024)",
     imageSrc: "Artwork/OtherProject/BeaconVisualizer.png",
     description: `A React Project me and my friend made for a Hackathon in 24 Hours
@@ -47,6 +52,7 @@ export const projects: Project[] = [
     linkList: ["https://github.com/Davadakus/ANT61Hackathon", "https://www.youtube.com/watch?v=Cik_anyDUuw", "https://discord-demo-black.vercel.app/"],
   },
   {
+    id: 2,
     title: "Game Based Learning Website (2024)",
     imageSrc: "Artwork/OtherProject/GBL.png",
     description: `React Project by 7 students for a University Capstone Project
@@ -58,6 +64,7 @@ export const projects: Project[] = [
     linkList: ["https://youtu.be/gqQlONmrvE4"],
   },
   {
+    id: 1,
     title: "Haato's Diary (2022)",
     imageSrc: "Artwork/OtherProject/Haato's Diary.png",
     description: `An open-source, fan-made, visual novel I had a small hand in
@@ -68,11 +75,11 @@ export const projects: Project[] = [
   },
 ];
 
-// Which projects each Experience timeline node shows in Other Projects, by title.
+// Which projects each Experience timeline node shows in Other Projects, by id.
 // Keyed by the node's layer name in Illustrator (data-name="1-1" in the exported SVG)
-export const nodeProjects: Record<string, string[]> = {
+export const nodeProjects: Record<string, number[]> = {
   // Test: the first three projects
-  "1-1": ["Haato's Diary (2022)", "Game Based Learning Website (2024)",  "Beacon Visualizer (2024)", "Recreating Discord (2025)"],
-  "1-2": ["CloudTable", "Animaga Guidebook"],
+  "1-1": [1, 2, 3], // Haato's Diary, Game Based Learning, Beacon Visualizer, Recreating Discord
+  "1-2": [4, 5, 6], // CloudTable, Animaga Guidebook
   "1-3": [],
 };

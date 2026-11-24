@@ -10,7 +10,7 @@ interface OtherProjectsProps {
 
 export default function OtherProjects({ selectedNode, onClearNode }: OtherProjectsProps){
     const shown = selectedNode
-      ? projects.filter((project) => nodeProjects[selectedNode]?.includes(project.title))
+      ? projects.filter((project) => nodeProjects[selectedNode]?.includes(project.id))
       : projects;
 
     return(
@@ -27,7 +27,7 @@ export default function OtherProjects({ selectedNode, onClearNode }: OtherProjec
               }
               {/* Alternating sides down the page */}
               {shown.map((project, i) => (
-                <ProjectCard key={project.title} {...project} reverse={i % 2 === 1} />
+                <ProjectCard key={project.id} {...project} reverse={i % 2 === 1} />
               ))}
             </div>
           </div>

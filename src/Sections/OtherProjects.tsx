@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { nodeDates } from "./Experience";
 import ProjectCard from "../Components/molecule/ProjectCard";
 import { nodeProjects, projects } from "../data/projects";
 import { careerProjects, nodeProjects as careerNodeProjects } from "../data/career";
@@ -21,7 +22,7 @@ export default function OtherProjects({ selectedNode, onClearNode }: OtherProjec
     const [mode, setMode] = useState<ProjectMode>("projects");
     const { items, nodes } = ExperienceTable[mode];
     const display = selectedNode
-      ? items.filter((project) => nodes[selectedNode]?.includes(project.title))
+      ? items.filter((project) => nodes[selectedNode]?.includes(project.id))
       : []; // have it display none when nothing is selected, dummy text instead
 
     return(
@@ -38,20 +39,19 @@ export default function OtherProjects({ selectedNode, onClearNode }: OtherProjec
                   <div className="grid grid-cols-[1fr_auto_1fr] items-center max-w-[1600px] px-5 mx-auto">
                     <div />
                     <div id="other-projects" className='header-title'>
-                      Project & Career Display
+                      {mode === "projects" ? "Personal Projects" : "Career"} ({nodeDates[selectedNode]})
                     </div>
                     <div className="justify-self-end">
                       <ProjectSelector value={mode} onChange={setMode} />
                     </div>
                   </div>
                   <div className="max-w-[1600px] px-5 mx-auto">
-                    
                     <div className="space-y-20">
                       {display.length === 0 &&
                         <div className="text-neutral-600">No projects/career for this node</div>
                       }
                       {display.map((project, i) => (
-                        <ProjectCard key={project.title} {...project} reverse={i % 2 === 1} />
+                        <ProjectCard key={project.id} {...project} reverse={i % 2 === 1} />
                       ))}
                     </div>
                   </div>

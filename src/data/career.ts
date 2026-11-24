@@ -3,10 +3,12 @@ import ProjectCard from "../Components/molecule/ProjectCard";
 import { Role } from "./roles";
 import { Tech } from "./tech";
 
-export type Project = ComponentProps<typeof ProjectCard>;
+// id is what nodeProjects refers to, so titles can change freely
+export type Project = ComponentProps<typeof ProjectCard> & { id: number };
 
 export const careerProjects: Project[] = [ 
     {
+        id: 1,
         title: "Collage Induction Project",
         imageSrc: "Artwork/OtherProject/animaga.png",
         description: `A project I was asked to make as a demo before joining collage which is just a simple website that displays popular movies using IMDB API
@@ -17,6 +19,6 @@ export const careerProjects: Project[] = [
     },
 ];
 
-export const nodeProjects: Record<string, string[]> = {
-  "1-2": ["Collage Induction Project"],
+export const nodeProjects: Record<string, number[]> = {
+  "1-2": [1], // Collage Induction Project
 };

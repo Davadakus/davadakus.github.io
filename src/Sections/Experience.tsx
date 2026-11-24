@@ -24,14 +24,14 @@ const timelineNodes = [...timelineDoc.querySelectorAll("g[data-name]")]
   .sort((a, b) => a.cx - b.cx);
 
 const experiences = [
-  { imageSrc: "Artwork/OtherProject/CloudTable.png", title: "University", subtitle: "Projects", date: "2021-2024", count: "5" },
-  { imageSrc: "Artwork/OtherProject/Selector/Collage.webp", title: "Collage", subtitle: "Internship", date: "2024-Now", count: "12" },
+  { imageSrc: "Artwork/OtherProject/Selector/USYD.webp", title: "University", subtitle: "Bachelor of Computing", date: "2021-2024", count: "5" },
+  { imageSrc: "Artwork/OtherProject/Selector/Collage.webp", title: "Collage", subtitle: "FE Developer", date: "2024-Now", count: "12" },
   { imageSrc: "Artwork/OtherProject/Selector/TBC.webp", title: "TBD", subtitle: "TBD", date: "TBD", count: "?" },
 ];
 
-// Each card sits on the node at the same position (left to right), so that's the node's title
-export const nodeTitles: Record<string, string> = Object.fromEntries(
-  experiences.map((exp, i) => [timelineNodes[i].name, exp.title])
+// Each card sits on the node at the same position (left to right), so that's the node's date
+export const nodeDates: Record<string, string> = Object.fromEntries(
+  experiences.map((exp, i) => [timelineNodes[i].name, exp.date])
 );
 
 interface ExperienceProps {
