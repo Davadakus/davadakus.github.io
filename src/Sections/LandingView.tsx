@@ -7,13 +7,10 @@ export default function LandingView(){
 
             {/* <video src="Artwork/LynLinLing_3.mp4" autoPlay muted playsInline loop className='z-0 max-h-[850px] w-full object-[50%_50%] object-cover relative ml-20 mt-25 border'/> */}
             <div className="w-full h-[650px] overflow-hidden ml-20 relative">
-              <video 
-                src="Artwork/LynLinLing_3.mp4" 
-                autoPlay 
-                muted 
-                playsInline 
-                loop 
-                className="w-full h-full object-[0%_50%] object-cover aspect-auto"
+              <img
+                src="Artwork/Hero.webp"
+                draggable="false"
+                className="w-full h-full object-[0%_50%] object-cover"
               />
             </div>
           </div>
