@@ -1,74 +1,92 @@
+import type { IconType } from "react-icons";
+import {
+  SiReact, SiJavascript, SiTailwindcss, SiReactrouter, SiThreedotjs,
+  SiPython, SiOpenjdk, SiFastapi, SiNodedotjs, SiExpress, SiNextdotjs,
+  SiTrpc, SiPostgresql, SiPrisma, SiMysql, SiUnity, SiRenpy, SiGithub,
+  SiGradle, SiPoetry, SiDocker, SiVite, SiLinux,
+} from "react-icons/si";
+import { TbBrandCSharp, TbBrandAdobePhotoshop, TbBrandAdobePremiere } from "react-icons/tb";
 import "./SkillTable.css";
 
-// This is your reusable component
+// icon is optional: skills without a logo fall back to a short text badge
+type Skill = { name: string; icon?: IconType; short?: string };
+
+const SKILLS: { title: string; items: Skill[] }[] = [
+  {
+    title: "FrontEnd",
+    items: [
+      { name: "React", icon: SiReact },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "TailwindCSS", icon: SiTailwindcss },
+      { name: "React Router", icon: SiReactrouter },
+      { name: "Three.js", icon: SiThreedotjs },
+    ],
+  },
+  {
+    title: "BackEnd",
+    items: [
+      { name: "Python", icon: SiPython },
+      { name: "Java", icon: SiOpenjdk },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "FastAPI", icon: SiFastapi },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "NextAuth.js", short: "NA" },
+      { name: "tRPC", icon: SiTrpc },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "MySQL", icon: SiMysql },
+    ],
+  },
+  {
+    title: "GameDev",
+    items: [
+      { name: "Unity", icon: SiUnity },
+      { name: "C#", icon: TbBrandCSharp },
+      { name: "Ren'Py", icon: SiRenpy },
+    ],
+  },
+  {
+    title: "Tools",
+    items: [
+      { name: "GitHub", icon: SiGithub },
+      { name: "Gradle (Java)", icon: SiGradle },
+      { name: "Poetry (Python)", icon: SiPoetry },
+      { name: "Docker", icon: SiDocker },
+      { name: "Vite", icon: SiVite },
+      { name: "WSL2", icon: SiLinux },
+    ],
+  },
+  {
+    title: "Utilities",
+    items: [
+      { name: "Clip Studio Paint", short: "CSP" },
+      { name: "Photoshop", icon: TbBrandAdobePhotoshop },
+      { name: "Premiere Pro", icon: TbBrandAdobePremiere },
+      { name: "FL Studio", short: "FL" },
+      { name: "Ableton", short: "Live" },
+    ],
+  },
+];
+
 function SkillTable() {
   return (
     <div className="flex flex-row">
-      <ul className="flex flex-col space-y-2 py-5">
-        <li className="skill-section">
-          <h2 className="skill-header">FrontEnd</h2>
-          <ul className="skill-grid ">
-            <li>React</li>
-            <li>JavaScript</li>
-            <li>TailWindCSS</li>
-            <li>React Routers</li>
-            <li>Three.js</li>
-          </ul>
-        </li>
-
-        <li className="skill-section">
-          <h2 className="skill-header">BackEnd</h2>
-          <ul className="skill-grid">
-            <li>Python</li>
-            <li>Java</li>
-            <li>JavaScript</li>
-            <li>FastAPI</li>
-            <li>Node.js</li>
-            <li>Express.js</li>
-            <li>Next.js</li>
-            <li>NextAuth.js</li>
-            <li>tRPC</li>
-            <li>PostgreSQL</li>
-            <li>Prisma</li>
-            <li>MySQL</li>
-          </ul>
-        </li>
-        
-        <li className="skill-section">
-          <h2 className="skill-header">GameDev</h2>
-          <ul className="skill-grid ">
-            <li>Unity</li>
-            <li>C#</li>
-            <li>RenPy</li>
-          </ul>
-        </li>
-
-        <li className="skill-section">
-          <h2 className="skill-header">Tools</h2>
-          <ul className="skill-grid ">
-            <li>GitHub</li>
-            <li>Gradle (Java)</li>
-            <li>Poetry (Python)</li>
-            <li>Docker</li>
-            <li>Vite</li>
-            <li>WSL2</li>
-          </ul>
-        </li>
-        
-        <li className="skill-section">
-          <h2 className="skill-header">Utilities</h2>
-          <ul className="skill-grid ">
-            <li>Clip Studio Paint</li>
-            <li>Photoshop</li>
-            <li>Premiere Pro</li>
-            <li>FL Studio</li>
-            <li>Abelton</li>
-    
-          </ul>
-        </li>
-
-
-
+      <ul className="flex flex-row flex-wrap gap-6 py-5">
+        {SKILLS.map((section) => (
+          <li key={section.title} className="skill-section">
+            <h2 className="skill-header">{section.title}</h2>
+            <ul className="skill-grid">
+              {section.items.map(({ name, icon: Icon, short }) => (
+                <li key={name} className="skill-icon" aria-label={name}>
+                  {Icon ? <Icon /> : <span className="skill-badge"><span>{short}</span></span>}
+                  <span className="skill-tooltip">{name}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
       </ul>
     </div>
   );

@@ -2,14 +2,34 @@
 
 @layer components {
   .skill-section {
-    @apply flex flex-row flex-wrap items-start border-b-2 border-black;
+    @apply flex flex-col items-stretch gap-2;
   }
 
   .skill-header {
-    @apply flex font-semibold w-[110px] justify-start items-start lg:text-2xl text-sm;
+    @apply flex w-full px-3 font-semibold justify-start items-center border-b-2 border-black lg:text-2xl text-sm;
   }
 
   .skill-grid {
-    @apply grid grid-cols-3 gap-2 p-1 grow lg:text-lg text-[10px];
+    @apply grid grid-cols-4 w-fit gap-3 px-3 py-1 lg:text-4xl text-2xl;
+  }
+
+  .skill-icon {
+    @apply relative flex items-center justify-center text-neutral-700 hover:text-black hover:scale-110 transition-all duration-150 cursor-default;
+  }
+
+  .skill-badge {
+    @apply flex items-center justify-center size-[1em] rounded-md border-2 border-current font-bold leading-none;
+  }
+
+  .skill-badge > span {
+    @apply text-[0.3em];
+  }
+
+  .skill-tooltip {
+    @apply pointer-events-none absolute top-full mt-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black px-2 py-0.5 text-xs text-white opacity-0 transition-opacity duration-150 z-20;
+  }
+
+  .skill-icon:hover .skill-tooltip {
+    @apply opacity-100;
   }
 }
