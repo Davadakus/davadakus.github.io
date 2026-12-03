@@ -32,19 +32,11 @@ const SKILLS: { title: string; items: Skill[] }[] = [
       { name: "Node.js", icon: SiNodedotjs },
       { name: "Express.js", icon: SiExpress },
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "NextAuth.js", short: "NA" },
+      { name: "NextAuth.js", short: "Next" },
       { name: "tRPC", icon: SiTrpc },
       { name: "PostgreSQL", icon: SiPostgresql },
       { name: "Prisma", icon: SiPrisma },
       { name: "MySQL", icon: SiMysql },
-    ],
-  },
-  {
-    title: "GameDev",
-    items: [
-      { name: "Unity", icon: SiUnity },
-      { name: "C#", icon: TbBrandCSharp },
-      { name: "Ren'Py", icon: SiRenpy },
     ],
   },
   {
@@ -68,12 +60,20 @@ const SKILLS: { title: string; items: Skill[] }[] = [
       { name: "Ableton", short: "Live" },
     ],
   },
+    {
+    title: "GameDev",
+    items: [
+      { name: "Unity", icon: SiUnity },
+      { name: "C#", icon: TbBrandCSharp },
+      { name: "Ren'Py", icon: SiRenpy },
+    ],
+  },
 ];
 
 function SkillTable() {
   return (
     <div className="flex flex-row">
-      <ul className="flex flex-row flex-wrap gap-6 py-5">
+      <ul className="flex flex-row flex-wrap gap-6">
         {SKILLS.map((section) => (
           <li key={section.title} className="skill-section">
             <h2 className="skill-header">{section.title}</h2>

@@ -47,7 +47,7 @@ export default function Branch({
 
             <div className="flex flex-row items-center gap-4 text-2xl">
               <img src={RoleDefinitions[role].image} draggable="false" className="object-contain size-20"/>
-              <VerticalDivider/>
+              <VerticalDivider className="bg-neutral-600" />
               <div>{RoleDefinitions[role].name}</div>
             </div>  
 
@@ -83,9 +83,9 @@ export default function Branch({
             {/* Links */}
               {details &&
             <div>
-                <div className="text-neutral-500 text-xl transition-opacity duration-300 ease-out starting:opacity-0">
-                  Links
-                </div>
+              <div className="text-neutral-500 text-xl transition-opacity duration-300 ease-out starting:opacity-0">
+                Links
+              </div>
               <div className="flex flex-wrap gap-4 py-2 text-3xl items-center">
                 {linkList?.map((url) => (
                   <Link key={url} url={url} className="transition-opacity duration-300 ease-out starting:opacity-0" />
