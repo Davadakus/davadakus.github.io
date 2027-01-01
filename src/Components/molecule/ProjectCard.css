@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@layer components {
+  .projects-card {
+    @apply relative flex flex-row justify-center gap-6 items-center p-6;
+  }
+
+  .projects-card-reverse {
+    @apply relative flex flex-row-reverse justify-center gap-6 items-center p-6;
+  }
+
+  .projects-card-image {
+    @apply aspect-16/9 flex-1 flex items-center transition-[translate,flex-grow] duration-500 ease-out;
+  }
+
+  .projects-card-body {
+    @apply flex flex-1 flex-col gap-10 text-white;
+  }
+
+  .projects-link {
+    @apply flex flex-row gap-3;
+  }
+
+  .projects-link-reverse {
+    @apply flex flex-row-reverse gap-3;
+  }
+}
