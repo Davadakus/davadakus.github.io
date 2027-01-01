@@ -13,7 +13,8 @@ export const projects: Project[] = [
     date: 2026,
     title: "Animaga Guidebook",
     imageSrc: "Artwork/OtherProject/animaga.png",
-    description: `In charge of redesigning the map & making it interactible for users for easy access and redesigned parts the UI
+    description: `In charge of redesigning the map of the floorplan & making it interactible for users on desktop and mobile for a large scale convention
+                    \nRedesigned parts of the UI
                 `,
     role: Role.FrontEnd,
     techList: [Tech.React, Tech.TailwindCSS, Tech.Illustrator, Tech.Figma],
@@ -24,8 +25,8 @@ export const projects: Project[] = [
     date: 2025,
     title: "CloudTable",
     imageSrc: "Artwork/OtherProject/CloudTable.png",
-    description: `Made a table app using the T3 Stack including: Login, Create and Manipulate Table, and Different Users
-                \nImplemented google's authentication and functioning backend, database, frontend using T3 deployed on Vercel
+    description: `Made a spreadsheet app using the T3 Stack including: Login, Create and Manipulate Table, and Different Users
+                \nImplemented google's authentication and made the backend, database, frontend using T3 deployed on Vercel
                 `,
     role: Role.FullStack,
     techList: [Tech.React, Tech.TailwindCSS, Tech.T3Stack, Tech.NextJS, Tech.NextAuthJS, Tech.TRPC, Tech.Prisma, Tech.PostgreSQL],
@@ -38,7 +39,7 @@ export const projects: Project[] = [
     imageSrc: "Artwork/OtherProject/DiscordDemo.png",
     description: `Replicating Discord's layout and DM functionality; experimenting full-stack development
                       React + Vite for Frontend; Node.js and Express.js for backend
-                      Able to send messages and view chat history
+                      Able to send messages and view chat history saved to a file (locally)
                       (Only frontend page hosted)`,
     role: Role.FullStack,
     techList: [Tech.React, Tech.TailwindCSS, Tech.Vite, Tech.ExpressJS, Tech.NodeJS, Tech.GitHub],
@@ -49,8 +50,9 @@ export const projects: Project[] = [
     date: 2024,
     title: "Beacon Visualizer",
     imageSrc: "Artwork/OtherProject/BeaconVisualizer.png",
-    description: `A React Project me and my friend made for a Hackathon in 24 Hours
-                      Simulates live tracking of a beacon travelling in a rocket displaying relevant data`,
+    description: `A React Project for a 24 Hour Hackathon
+                      Simulates tracking a device travelling in a rocket from a notepad document
+                      Used three.js for 3D visualizaiton`,
     role: Role.FrontEnd,
     techList: [Tech.React, Tech.TailwindCSS, Tech.Vite, Tech.D3, Tech.ThreeJS, Tech.GitHub],
     linkList: ["https://github.com/Davadakus/ANT61Hackathon", "https://www.youtube.com/watch?v=Cik_anyDUuw", "https://discord-demo-black.vercel.app/"],
@@ -60,7 +62,7 @@ export const projects: Project[] = [
     date: 2024,
     title: "Game Based Learning Website",
     imageSrc: "Artwork/OtherProject/GBL.png",
-    description: `React Project by 7 students for a University Capstone Project
+    description: `React Project for a University Capstone Project
                       Allows you to upload your class materials PDF to an AI Tutor (Gemini) and group them
                       The AI generates questions for users to test themselves
                       You can ask the AI regarding specific questions on screen and will give you feedback`,

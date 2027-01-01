@@ -13,10 +13,11 @@ export const careerProjects: Project[] = [
         title: "Collage Induction Project",
         imageSrc: "Artwork/OtherProject/Kinoverse.png",
         description: `A project I was asked to make as a demo before joining collage which is just a simple website that displays popular movies using IMDB API
+                        \nIncludes basic features like searching, rating, and recommendations
                     `,
         role: Role.FullStack,
         techList: [Tech.React, Tech.TailwindCSS, Tech.Figma],
-        linkList: ["https://guide.animaga.com.au/"],
+        // linkList: ["https://guide.animaga.com.au/"],
     },
 ];
 

@@ -38,8 +38,8 @@ export default function About(){
                       <motion.div className="[grid-area:1/1] space-y-3 text-neutral-600"
                         initial={false} animate={{ opacity: showSkills ? 0 : 1, y: showSkills ? -10 : 0 }} transition={{ duration: 0.2 }}
                         inert={showSkills} aria-hidden={showSkills}>
-                        <p className='text-body'>I'm a software developer currently looking for experience. I'm most experienced in the frontend side of development but also comfortable working on full-stack projects. My personal interest is creating software with satisfying design </p>
-                        <p className='text-body'>This portfolio showcases my past projects and also a catalog of illustrations showcasing my art journey. My favourite game is Arknights and a lot of my inspirations are taken from their style of design</p>
+                        <p className='text-body'>I'm a software developer currently looking for experience. I'm most experienced in the frontend side of development but also comfortable working on full-stack projects. My personal interest is creating things with satisfying design </p>
+                        <p className='text-body'>This portfolio showcases my past projects and also a catalog of illustrations showcasing my art journey. My favourite game is Arknights and a lot of my inspirations are taken from their design style</p>
                       </motion.div>
                       <motion.div className="[grid-area:1/1]"
                         initial={false} animate={{ opacity: showSkills ? 1 : 0, y: showSkills ? 0 : 10 }} transition={{ duration: 0.2 }}

@@ -20,25 +20,25 @@ export const RoleDefinitions: Record<Role, RoleDefinition> = {
   [Role.FrontEnd]: {
     name: "Front-End",
     description:
-      "Building the user-facing side of an application: layout, interactivity, and the visuals a user directly interacts with.",
+      "Designing the UI/UX part of a project, taking into account the: layout, visuals, and user flow",
     image: frontEndIcon,
   },
   [Role.BackEnd]: {
     name: "Back-End",
     description:
-      "Building the server-side logic, APIs, and data layer that power an application behind the scenes.",
+    "Handling the server logic, API calls, and database management",
     image: backEndIcon,
   },
   [Role.FullStack]: {
     name: "Full-Stack",
     description:
-      "Working across both the front-end and back-end, from the interface a user sees to the systems that support it.",
+      "Handling both Frontend & Backend responsibilities for the project to function",
     image: fullStackIcon,
   },
   [Role.GameDev]: {
     name: "Game Development",
     description:
-      "Designing and building interactive games, covering gameplay systems, mechanics, and the tools used to create them.",
+      "Developing the art, animation, code, and mechanics of a game",
     image: "/Artwork/arknights_guard.webp",
   },
 };

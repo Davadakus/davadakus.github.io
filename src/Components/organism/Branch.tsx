@@ -87,9 +87,13 @@ export default function Branch({
                 Links
               </div>
               <div className="flex flex-wrap gap-4 py-2 text-3xl items-center">
-                {linkList?.map((url) => (
-                  <Link key={url} url={url} className="transition-opacity duration-300 ease-out starting:opacity-0" />
-                ))}
+                {linkList && linkList.length > 0 ? (
+                  linkList.map((url) => (
+                    <Link key={url} url={url} className="transition-opacity duration-300 ease-out starting:opacity-0" />
+                  ))
+                ) : (
+                  <div className="text-xl transition-opacity duration-300 ease-out starting:opacity-0">No links :(</div>
+                )}
               </div>
             </div>
               }
