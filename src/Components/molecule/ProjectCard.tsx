@@ -41,7 +41,7 @@ export default function ProjectCard({
             </div>
             <div className="projects-card-body">
               <div>
-                <div className={`duration-300 ease-out bg-neutral-900 px-3 py-2 ${details ? "" : "p-6"}`}>
+                <div className={`duration-300 ease-out bg-neutral-900 px-3 py-4 ${details ? "" : "p-6"}`}>
                   <h1 className={`font-semibold flex transition-[font-size] duration-300 ease-out } ${details ? "text-4xl" : "text-7xl"}`}>{title}</h1>
                   <h2 className={`transition-[font-size] duration-300 ease-out text-neutral-400 ${details ? "text-xl" : "text-3xl"}`}> {RoleDefinitions[role].name} // {date} </h2>
                 </div>
